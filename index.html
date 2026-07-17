@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5737561344380756" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spec Kit - AI-Powered Specification-Driven Development Toolkit</title>
+    <meta name="description" content="Spec Kit helps developers build high-quality software faster with AI-powered Spec-Driven Development. Transform specifications into executable code with Spec Kit's innovative toolkit.">
+    <meta name="keywords" content="Spec Kit, specification-driven development, AI coding, software development toolkit, GitHub Spec Kit, spec-driven programming, AI development tools">
+    
+    <!-- Apple-style CSS -->
+    <style>
+        /* Apple-inspired Design System */
+        :root {
+            --color-primary: #007AFF;
+            --color-primary-dark: #0056CC;
+            --color-secondary: #5856D6;
+            --color-success: #34C759;
+            --color-warning: #FF9500;
+            --color-error: #FF3B30;
+            
+            --color-text-primary: #1D1D1F;
+            --color-text-secondary: #86868B;
+            --color-text-tertiary: #AEAEB2;
+            
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F5F5F7;
+            --color-bg-tertiary: #FBFBFD;
+            
+            --color-border: #D2D2D7;
+            --color-separator: #E5E5EA;
+            
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            
+            --border-radius-small: 8px;
+            --border-radius-medium: 12px;
+            --border-radius-large: 16px;
+            --border-radius-xlarge: 24px;
+            
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --spacing-3xl: 64px;
+            --spacing-4xl: 96px;
+            
+            --shadow-small: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-large: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            color: var(--color-text-primary);
+            background: var(--color-bg-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Typography */
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: var(--font-weight-bold);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            font-weight: var(--font-weight-regular);
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: var(--font-weight-bold);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+            margin-bottom: var(--spacing-3xl);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .card-text {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+        
+        .section {
+            padding: var(--spacing-4xl) 0;
+        }
+        
+        .section:nth-child(even) {
+            background: var(--color-bg-secondary);
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-separator);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md) var(--spacing-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.25rem;
+            font-weight: var(--font-weight-semibold);
+            text-decoration: none;
+            color: var(--color-text-primary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: var(--spacing-xl);
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+            transition: color 0.2s ease;
+            padding: var(--spacing-sm) 0;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-primary);
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--border-radius-large);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-bg-secondary);
+            transform: translateY(-1px);
+        }
+        
+        .btn-large {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: 1.125rem;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--color-bg-primary);
+            border-radius: var(--border-radius-large);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-medium);
+            transition: all 0.3s ease;
+            border: 1px solid var(--color-separator);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-large);
+        }
+        
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: var(--spacing-xl);
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: calc(var(--spacing-4xl) + 60px) 0 var(--spacing-4xl);
+            text-align: center;
+            background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-3xl);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-3xl);
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+        }
+        
+        /* Feature Cards */
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: var(--border-radius-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.5rem;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: var(--color-text-primary);
+            color: #00D4AA;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-medium);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: var(--spacing-lg) 0;
+            position: relative;
+        }
+        
+        .code-prompt {
+            color: #FF6B6B;
+        }
+        
+        .code-command {
+            color: #4ECDC4;
+        }
+        
+        .code-comment {
+            color: #95A5A6;
+        }
+        
+        /* Workflow Steps */
+        .workflow-steps {
+            display: grid;
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-3xl);
+        }
+        
+        .workflow-step {
+            display: flex;
+            gap: var(--spacing-xl);
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-bold);
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        /* Agent Cards */
+        .agent-card {
+            position: relative;
+        }
+        
+        .agent-card.featured {
+            border: 2px solid var(--color-primary);
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .agent-icon {
+            font-size: 2rem;
+        }
+        
+        .agent-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-sm) 0;
+        }
+        
+        .chip {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: var(--color-bg-secondary);
+            color: var(--color-text-secondary);
+            border-radius: var(--border-radius-large);
+            font-size: 0.75rem;
+            font-weight: var(--font-weight-medium);
+            margin: var(--spacing-xs);
+        }
+        
+        .chip-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .chip-success {
+            background: var(--color-success);
+            color: white;
+        }
+        
+        .chip-warning {
+            background: var(--color-warning);
+            color: white;
+        }
+        
+        /* Command Reference */
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-lg) 0;
+            background: var(--color-bg-primary);
+            border-radius: var(--border-radius-medium);
+            overflow: hidden;
+            box-shadow: var(--shadow-small);
+        }
+        
+        .command-table th,
+        .command-table td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--color-separator);
+        }
+        
+        .command-table th {
+            background: var(--color-bg-secondary);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+        }
+        
+        .command-table code {
+            background: var(--color-bg-secondary);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-small);
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.875rem;
+        }
+        
+        /* Documentation Sections */
+        .doc-section {
+            margin-bottom: var(--spacing-3xl);
+        }
+        
+        .doc-nav {
+            background: var(--color-bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-medium);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .doc-nav h4 {
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+        }
+        
+        .doc-nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-sm);
+        }
+        
+        .doc-nav a {
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: var(--spacing-xs) 0;
+            display: block;
+            transition: color 0.2s ease;
+        }
+        
+        .doc-nav a:hover {
+            color: var(--color-primary-dark);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--color-text-primary);
+            color: white;
+            padding: var(--spacing-3xl) 0 var(--spacing-xl);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .footer-section h4 {
+            margin-bottom: var(--spacing-md);
+            font-weight: var(--font-weight-semibold);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .footer-links a {
+            color: #AEAEB2;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid #48484A;
+            color: #AEAEB2;
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                gap: var(--spacing-lg);
+            }
+            
+            .workflow-step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+            
+            .command-table {
+                font-size: 0.875rem;
+            }
+            
+            .command-table th,
+            .command-table td {
+                padding: var(--spacing-sm);
+            }
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .section {
+            scroll-margin-top: 80px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Focus States */
+        .btn:focus,
+        .nav-link:focus {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+        
+        /* Copy Button */
+        .copy-btn {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand">
+                <span>🌱</span>
+                Spec Kit
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#what-is-sdd" class="nav-link">What is Spec Kit</a></li>
+                <li><a href="#quick-start" class="nav-link">Quick Start</a></li>
+                <li><a href="#guide" class="nav-link">Guide</a></li>
+                <li><a href="#agents" class="nav-link">AI Agents</a></li>
+                <li><a href="#download" class="nav-link">Download</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="https://github.com/github/spec-kit" class="btn btn-secondary">
+                    GitHub
+                </a>
+                <a href="#quick-start" class="btn btn-primary">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+        <div class="container">
+            <h1 class="hero-title">
+                Build High-Quality Software<br>
+                <span style="background: linear-gradient(135deg, #007AFF, #5856D6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Faster with Spec Kit</span>
+            </h1>
+            <p class="hero-subtitle">
+                Spec Kit revolutionizes software development by making specifications executable. 
+                With Spec Kit, transform your ideas into working code using AI-powered specification-driven development.
+            </p>
+            
+            <div class="hero-actions">
+                <a href="#quick-start" class="btn btn-primary btn-large">
+                    Get Started Free
+                </a>
+                <a href="https://www.youtube.com/watch?v=a9eR1xsfvHg" class="btn btn-secondary btn-large">
+                    Watch Video
+                </a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">28K+</span>
+                    <span class="stat-label">GitHub Stars</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">11+</span>
+                    <span class="stat-label">AI Agents</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2.3K+</span>
+                    <span class="stat-label">Forks</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">MIT</span>
+                    <span class="stat-label">Open Source</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Spec-Driven Development -->
+    <section id="what-is-sdd" class="section">
+        <div class="container">
+            <h2 class="section-title">What is Spec Kit's Spec-Driven Development?</h2>
+            <p class="section-subtitle">
+                Spec Kit introduces a revolutionary approach that puts specifications first, transforming how developers build software with AI assistance
+            </p>
+            
+            <div class="grid grid-2" style="margin-bottom: var(--spacing-3xl);">
+                <div class="card">
+                    <div class="feature-icon">📋</div>
+                    <h3 class="card-title">Traditional Development</h3>
+                    <p class="card-text">
+                        Code has been king for decades. Specifications were just scaffolding we built and discarded 
+                        once the "real work" of coding began. This leads to miscommunication and technical debt.
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="card-title">Spec Kit's Approach</h3>
+                    <p class="card-text">
+                        With Spec Kit, specifications become executable, directly generating working implementations. 
+                        Spec Kit helps you focus on product scenarios rather than writing undifferentiated code.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-secondary));">
+                <h3 class="card-title">Spec Kit Core Philosophy</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    Spec Kit's Spec-Driven Development allows organizations to focus on product scenarios rather than 
+                    writing undifferentiated code. Spec Kit achieves this with AI-powered specification execution.
+                </p>
+                
+                <div class="grid grid-3">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: var(--spacing-sm);">🎯</div>
+                        <h4 style="margin-bottom: var(--spacing-sm);">Focus on What</h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                            Define what you want to build and why, not the technical implementation details
+                        </p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: var(--spacing-sm);">🤖</div>
+                        <h4 style="margin-bottom: var(--spacing-sm);">AI-Powered</h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                            Leverage AI agents to transform specifications into working code automatically
+                        </p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: var(--spacing-sm);">🚀</div>
+                        <h4 style="margin-bottom: var(--spacing-sm);">Faster Delivery</h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                            Reduce development time by eliminating the gap between specification and implementation
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quick-start" class="section">
+        <div class="container">
+            <h2 class="section-title">Quick Start with Spec Kit</h2>
+            <p class="section-subtitle">
+                Get up and running with Spec Kit in minutes. Follow this Spec Kit tutorial to start building better software today.
+            </p>
+            
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="card-title">Install Specify</h3>
+                        <p class="card-text">
+                            Install the Specify CLI tool using your preferred package manager.
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Install with uv (recommended)</span>
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+
+<span class="code-comment"># Verify installation</span>
+specify --version
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="card-title">Initialize Project</h3>
+                        <p class="card-text">
+                            Create a new project with your preferred AI agent integration.
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Initialize with Claude</span>
+specify init my-project --ai claude
+
+<span class="code-comment"># Or with GitHub Copilot</span>
+specify init my-project --ai copilot
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="card-title">Create Specification</h3>
+                        <p class="card-text">
+                            Use the /specify command to describe what you want to build.
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-prompt">/specify</span> Build a task management app with user authentication, 
+real-time collaboration, and mobile support. Users should be able to 
+create projects, assign tasks, and track progress with Kanban boards.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="card-title">Generate & Implement</h3>
+                        <p class="card-text">
+                            Create technical plans and implement your specification automatically.
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-prompt">/plan</span> Use React with TypeScript, Node.js backend, PostgreSQL database
+
+<span class="code-prompt">/tasks</span> <span class="code-comment"># Generate task breakdown</span>
+
+<span class="code-prompt">/implement</span> <span class="code-comment"># Execute implementation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usage Guide -->
+    <section id="guide" class="section">
+        <div class="container">
+            <h2 class="section-title">Spec Kit Usage Guide</h2>
+            <p class="section-subtitle">
+                Complete Spec Kit documentation for mastering Spec-Driven Development with our comprehensive toolkit
+            </p>
+            
+            <!-- Quick Navigation -->
+            <div class="doc-nav">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="#guide-commands">Slash Commands</a></li>
+                    <li><a href="#guide-workflow">Development Workflow</a></li>
+                    <li><a href="#guide-cli">CLI Reference</a></li>
+                    <li><a href="#guide-examples">Examples</a></li>
+                    <li><a href="#guide-troubleshooting">Troubleshooting</a></li>
+                </ul>
+            </div>
+            
+            <!-- Slash Commands -->
+            <div id="guide-commands" class="doc-section">
+                <h3 class="card-title">Slash Commands Reference</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    After running Spec Kit's <code>specify init</code>, your AI coding agent will have access to these Spec Kit structured development commands:
+                </p>
+                
+                <table class="command-table">
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                            <th>Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/constitution</code></td>
+                            <td>Create project governing principles and development guidelines</td>
+                            <td>Run first to establish project standards</td>
+                        </tr>
+                        <tr>
+                            <td><code>/specify</code></td>
+                            <td>Define what you want to build (requirements and user stories)</td>
+                            <td>Focus on the <strong>what</strong> and <strong>why</strong>, not tech stack</td>
+                        </tr>
+                        <tr>
+                            <td><code>/clarify</code></td>
+                            <td>Clarify underspecified areas through structured questioning</td>
+                            <td>Must run before <code>/plan</code> unless explicitly skipped</td>
+                        </tr>
+                        <tr>
+                            <td><code>/plan</code></td>
+                            <td>Create technical implementation plans with chosen tech stack</td>
+                            <td>Specify architecture, frameworks, and technical decisions</td>
+                        </tr>
+                        <tr>
+                            <td><code>/tasks</code></td>
+                            <td>Generate actionable task lists for implementation</td>
+                            <td>Breaks down plan into executable steps</td>
+                        </tr>
+                        <tr>
+                            <td><code>/analyze</code></td>
+                            <td>Cross-artifact consistency & coverage analysis</td>
+                            <td>Run after <code>/tasks</code>, before <code>/implement</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>/implement</code></td>
+                            <td>Execute all tasks to build the feature according to plan</td>
+                            <td>Generates working code from specifications</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Development Workflow -->
+            <div id="guide-workflow" class="doc-section">
+                <h3 class="card-title">Development Workflow</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    Follow this structured approach for optimal results with Spec-Driven Development:
+                </p>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--spacing-md);">Phase 1: Foundation</h4>
+                        <ol style="padding-left: var(--spacing-lg); margin-bottom: var(--spacing-md);">
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Constitution:</strong> Establish project principles</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Specification:</strong> Define requirements clearly</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Clarification:</strong> Resolve ambiguities</li>
+                        </ol>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-prompt">/constitution</span> Focus on code quality, testing, UX consistency
+
+<span class="code-prompt">/specify</span> Build a photo album organizer with drag-and-drop...
+
+<span class="code-prompt">/clarify</span> <span class="code-comment"># AI asks targeted questions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--spacing-md);">Phase 2: Implementation</h4>
+                        <ol style="padding-left: var(--spacing-lg); margin-bottom: var(--spacing-md);">
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Planning:</strong> Choose tech stack and architecture</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Tasks:</strong> Break down into actionable items</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Implementation:</strong> Generate working code</li>
+                        </ol>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-prompt">/plan</span> Use Vite, vanilla JS, SQLite for local storage
+
+<span class="code-prompt">/tasks</span> <span class="code-comment"># Generate task breakdown</span>
+
+<span class="code-prompt">/implement</span> <span class="code-comment"># Execute implementation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CLI Reference -->
+            <div id="guide-cli" class="doc-section">
+                <h3 class="card-title">CLI Reference</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    Complete reference for the <code>specify</code> command-line tool:
+                </p>
+                
+                <div class="card">
+                    <h4 style="margin-bottom: var(--spacing-md);">Installation Options</h4>
+                    <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Persistent installation (recommended)</span>
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+
+<span class="code-comment"># One-time usage</span>
+uvx --from git+https://github.com/github/spec-kit.git specify init my-project
+
+<span class="code-comment"># Check system requirements</span>
+specify check
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 style="margin-bottom: var(--spacing-md);">Common Commands</h4>
+                    <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Initialize with specific AI agent</span>
+specify init my-project --ai claude
+specify init my-project --ai copilot
+specify init my-project --ai cursor
+
+<span class="code-comment"># Initialize in current directory</span>
+specify init . --ai claude
+specify init --here --ai copilot
+
+<span class="code-comment"># Skip git initialization</span>
+specify init my-project --ai gemini --no-git
+
+<span class="code-comment"># Enable debug output</span>
+specify init my-project --ai claude --debug
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Examples -->
+            <div id="guide-examples" class="doc-section">
+                <h3 class="card-title">Real-World Examples</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    Learn from these practical examples of Spec-Driven Development in action:
+                </p>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--spacing-md);">Taskify - Team Productivity Platform</h4>
+                        <p class="card-text" style="margin-bottom: var(--spacing-md);">
+                            A complete Kanban-style project management tool with multiple users, 
+                            drag-and-drop functionality, and real-time collaboration.
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-prompt">/specify</span> Develop Taskify, a team productivity platform. 
+Allow users to create projects, add team members, assign tasks, 
+comment and move tasks between boards in Kanban style...
+                        </div>
+                        <div style="margin-top: var(--spacing-md);">
+                            <span class="chip">Full-stack</span>
+                            <span class="chip">Real-time</span>
+                            <span class="chip">Collaboration</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--spacing-md);">Photo Album Organizer</h4>
+                        <p class="card-text" style="margin-bottom: var(--spacing-md);">
+                            A local photo management application with drag-and-drop organization, 
+                            date-based grouping, and tile-based preview interface.
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-prompt">/specify</span> Build an application that can help me organize 
+my photos in separate photo albums. Albums are grouped by date 
+and can be re-organized by dragging and dropping...
+                        </div>
+                        <div style="margin-top: var(--spacing-md);">
+                            <span class="chip">Local Storage</span>
+                            <span class="chip">Drag & Drop</span>
+                            <span class="chip">Media</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting -->
+            <div id="guide-troubleshooting" class="doc-section">
+                <h3 class="card-title">Troubleshooting</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    Common issues and solutions when working with Spec Kit:
+                </p>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--spacing-md);">Git Credential Manager (Linux)</h4>
+                        <p class="card-text" style="margin-bottom: var(--spacing-md);">
+                            If you're having Git authentication issues on Linux:
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Download and install GCM</span>
+wget https://github.com/git-ecosystem/git-credential-manager/releases/download/v2.6.1/gcm-linux_amd64.2.6.1.deb
+sudo dpkg -i gcm-linux_amd64.2.6.1.deb
+
+<span class="code-comment"># Configure Git</span>
+git config --global credential.helper manager
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--spacing-md);">Environment Variables</h4>
+                        <p class="card-text" style="margin-bottom: var(--spacing-md);">
+                            Set these variables for specific use cases:
+                        </p>
+                        <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Override feature detection</span>
+export SPECIFY_FEATURE=001-photo-albums
+
+<span class="code-comment"># GitHub token for corporate environments</span>
+export GITHUB_TOKEN=ghp_your_token_here
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Agents -->
+    <section id="agents" class="section">
+        <div class="container">
+            <h2 class="section-title">Spec Kit Supported AI Agents</h2>
+            <p class="section-subtitle">
+                Choose from 11+ popular AI coding assistants that integrate seamlessly with Spec Kit. These AI agents work perfectly with Spec Kit's specification-driven approach.
+            </p>
+            
+            <div class="grid grid-3">
+                <div class="card agent-card featured">
+                    <div class="agent-header">
+                        <span class="agent-icon">🔵</span>
+                        <div>
+                            <h3 class="card-title">Claude Code</h3>
+                            <span class="chip chip-success">✅ Fully Supported</span>
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        Anthropic's powerful AI with exceptional specification understanding and multi-language support. 
+                        Perfect for complex Spec Kit projects requiring context-aware programming and specification-driven development.
+                    </p>
+                </div>
+                
+                <div class="card agent-card featured">
+                    <div class="agent-header">
+                        <span class="agent-icon">🐙</span>
+                        <div>
+                            <h3 class="card-title">GitHub Copilot</h3>
+                            <span class="chip chip-success">✅ Fully Supported</span>
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        Native VS Code integration with enterprise security. Trusted by millions of developers 
+                        worldwide with seamless GitHub ecosystem integration.
+                    </p>
+                </div>
+                
+                <div class="card agent-card featured">
+                    <div class="agent-header">
+                        <span class="agent-icon">⚡</span>
+                        <div>
+                            <h3 class="card-title">Cursor</h3>
+                            <span class="chip chip-success">✅ Fully Supported</span>
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        AI-first code editor designed for modern development. Fast performance with 
+                        intuitive AI integration built for the future of coding.
+                    </p>
+                </div>
+                
+                <div class="card agent-card">
+                    <div class="agent-header">
+                        <span class="agent-icon">💎</span>
+                        <div>
+                            <h3 class="card-title">Gemini CLI</h3>
+                            <span class="chip chip-success">✅ Fully Supported</span>
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        Google's advanced AI model with strong reasoning capabilities and 
+                        comprehensive programming language support.
+                    </p>
+                </div>
+                
+                <div class="card agent-card">
+                    <div class="agent-header">
+                        <span class="agent-icon">🌊</span>
+                        <div>
+                            <h3 class="card-title">Windsurf</h3>
+                            <span class="chip chip-success">✅ Fully Supported</span>
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        Advanced AI coding assistant with real-time collaboration features 
+                        and intelligent code generation capabilities.
+                    </p>
+                </div>
+                
+                <div class="card agent-card">
+                    <div class="agent-header">
+                        <span class="agent-icon">⚠️</span>
+                        <div>
+                            <h3 class="card-title">Codex CLI</h3>
+                            <span class="chip chip-warning">⚠️ Limited Support</span>
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        OpenAI's Codex with some limitations. Does not support custom arguments 
+                        for slash commands due to platform restrictions.
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--spacing-2xl);">
+                <p class="card-text">
+                    <strong>Plus 5 more agents:</strong> Qwen Code, opencode, Kilo Code, Auggie CLI, and Roo Code
+                </p>
+                <div style="margin-top: var(--spacing-lg);">
+                    <a href="https://github.com/github/spec-kit#-supported-ai-agents" class="btn btn-secondary">
+                        View Complete List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+        <div class="container">
+            <h2 class="section-title">Download & Install Spec Kit</h2>
+            <p class="section-subtitle">
+                Get started with Spec Kit using your preferred Spec Kit installation method. Download Spec Kit today and transform your development workflow.
+            </p>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 class="card-title">Recommended Installation</h3>
+                    <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                        Install once and use everywhere with uv tool management:
+                    </p>
+                    <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Install globally with uv</span>
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+
+<span class="code-comment"># Verify installation</span>
+specify --version
+
+<span class="code-comment"># Check system requirements</span>
+specify check
+                    </div>
+                    <div style="margin-top: var(--spacing-lg);">
+                        <span class="chip chip-success">Recommended</span>
+                        <span class="chip">Persistent</span>
+                        <span class="chip">Easy Updates</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">One-Time Usage</h3>
+                    <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                        Run directly without installing for quick testing:
+                    </p>
+                    <div class="code-block">
+<button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+<span class="code-comment"># Run without installing</span>
+uvx --from git+https://github.com/github/spec-kit.git specify init my-project
+
+<span class="code-comment"># With specific AI agent</span>
+uvx --from git+https://github.com/github/spec-kit.git specify init my-project --ai claude
+                    </div>
+                    <div style="margin-top: var(--spacing-lg);">
+                        <span class="chip">Quick Test</span>
+                        <span class="chip">No Installation</span>
+                        <span class="chip">Temporary</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: var(--spacing-2xl);">
+                <h3 class="card-title">System Requirements</h3>
+                <div class="grid grid-3">
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md); color: var(--color-error);">Required</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: var(--spacing-sm);">✅ Python 3.8+</li>
+                            <li style="margin-bottom: var(--spacing-sm);">✅ Git 2.20+</li>
+                            <li style="margin-bottom: var(--spacing-sm);">✅ Internet connection</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md); color: var(--color-success);">Recommended</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: var(--spacing-sm);">✅ VS Code or Cursor</li>
+                            <li style="margin-bottom: var(--spacing-sm);">✅ AI Agent subscription</li>
+                            <li style="margin-bottom: var(--spacing-sm);">✅ uv package manager</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md); color: var(--color-warning);">Optional</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: var(--spacing-sm);">⚪ Docker</li>
+                            <li style="margin-bottom: var(--spacing-sm);">⚪ GitHub CLI</li>
+                            <li style="margin-bottom: var(--spacing-sm);">⚪ Node.js (for web projects)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="section">
+        <div class="container">
+            <h2 class="section-title">Spec Kit Community & Support</h2>
+            <p class="section-subtitle">
+                Join the growing Spec Kit community of developers using Spec-Driven Development. Get Spec Kit support and share your experiences.
+            </p>
+            
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="feature-icon">🐙</div>
+                    <h3 class="card-title">GitHub Repository</h3>
+                    <p class="card-text">
+                        Explore the source code, report issues, and contribute to the project. 
+                        28K+ stars and growing!
+                    </p>
+                    <div style="margin-top: var(--spacing-lg);">
+                        <a href="https://github.com/github/spec-kit" class="btn btn-primary">
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="card-title">Discussions</h3>
+                    <p class="card-text">
+                        Join community discussions, share your projects, and get help from 
+                        other developers using Spec Kit.
+                    </p>
+                    <div style="margin-top: var(--spacing-lg);">
+                        <a href="https://github.com/github/spec-kit/discussions" class="btn btn-primary">
+                            Join Discussions
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="feature-icon">🎥</div>
+                    <h3 class="card-title">Video Overview</h3>
+                    <p class="card-text">
+                        Watch our comprehensive video guide to see Spec Kit in action and 
+                        learn best practices.
+                    </p>
+                    <div style="margin-top: var(--spacing-lg);">
+                        <a href="https://www.youtube.com/watch?v=a9eR1xsfvHg" class="btn btn-primary">
+                            Watch Video
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: var(--spacing-2xl); text-align: center;">
+                <h3 class="card-title">Maintainers</h3>
+                <p class="card-text" style="margin-bottom: var(--spacing-lg);">
+                    Spec Kit is maintained by GitHub engineers with deep expertise in AI-assisted development
+                </p>
+                
+                <div style="display: flex; justify-content: center; gap: var(--spacing-2xl); flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: var(--color-bg-secondary); border-radius: 50%; margin: 0 auto var(--spacing-md); display: flex; align-items: center; justify-content: center; font-size: 2rem;">👨‍💻</div>
+                        <h4>Den Delimarsky</h4>
+                        <p style="color: var(--color-text-secondary); font-size: 0.875rem;">@localden</p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: var(--color-bg-secondary); border-radius: 50%; margin: 0 auto var(--spacing-md); display: flex; align-items: center; justify-content: center; font-size: 2rem;">👨‍💻</div>
+                        <h4>John Lam</h4>
+                        <p style="color: var(--color-text-secondary); font-size: 0.875rem;">@jflam</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Spec Kit</h4>
+                    <p style="color: #AEAEB2; margin-bottom: var(--spacing-lg);">
+                        Spec Kit helps you build high-quality software faster with Spec-Driven Development. 
+                        Use Spec Kit to transform specifications into executable implementations with AI assistance.
+                    </p>
+                    <div>
+                        <a href="https://github.com/github/spec-kit" style="color: #AEAEB2; margin-right: var(--spacing-lg);">GitHub</a>
+                        <a href="https://github.com/github/spec-kit/discussions" style="color: #AEAEB2; margin-right: var(--spacing-lg);">Discussions</a>
+                        <a href="https://www.youtube.com/watch?v=a9eR1xsfvHg" style="color: #AEAEB2;">YouTube</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#what-is-sdd">What is Spec Kit</a></li>
+                        <li><a href="#quick-start">Quick Start</a></li>
+                        <li><a href="#guide">Usage Guide</a></li>
+                        <li><a href="#agents">AI Agents</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#download">Download</a></li>
+                        <li><a href="https://github.com/github/spec-kit/blob/main/spec-driven.md">Methodology</a></li>
+                        <li><a href="https://github.com/github/spec-kit/issues">Support</a></li>
+                        <li><a href="#community">Community</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/localden">Den Delimarsky</a></li>
+                        <li><a href="https://github.com/jflam">John Lam</a></li>
+                        <li><a href="https://github.com/github/spec-kit/blob/main/LICENSE">MIT License</a></li>
+                        <li><a href="https://github.com">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GitHub, Inc. Open source under MIT License.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active navigation link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.8)';
+            }
+        });
+
+        // Copy to clipboard functionality
+        function copyToClipboard(button) {
+            const codeBlock = button.parentElement;
+            const text = codeBlock.textContent.replace('Copy', '').trim();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.background = 'var(--color-success)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and workflow steps
+        document.querySelectorAll('.card, .workflow-step').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"LG5KLaaKvACzNRyj",ck:"LG5KLaaKvACzNRyj"})</script>
+</body>
+</html>
